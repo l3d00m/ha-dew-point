@@ -17,16 +17,34 @@ The calculation uses the Magnus formula (valid from -45 °C to 60 °C). All extr
 
 ## Installation
 
-1. In Home Assistant, open the Marketplace (HACS on versions older than 2026.11) and add `https://github.com/l3d00m/ha-dew-point` as a custom repository of type **Integration**.
-2. Install **Dew point** and restart Home Assistant.
+Home Assistant 2026.11 or newer:
 
-Manual installation: copy `custom_components/dew_point` into your `config/custom_components` folder and restart.
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=l3d00m&repository=ha-dew-point&category=integration)
+
+Older versions with HACS:
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=l3d00m&repository=ha-dew-point&category=integration)
+
+Click **Download**, then restart Home Assistant.
+
+<details>
+<summary>Manual installation</summary>
+
+Copy `custom_components/dew_point` into your `config/custom_components` folder and restart Home Assistant.
+
+</details>
 
 ## Setup
 
-Go to **Settings > Devices & services > Helpers > Create helper > Dew point** and pick a device. If the device has more than one temperature or humidity sensor, you are asked which ones to use. Each device can have one dew point sensor.
+[![Add a dew point sensor](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=dew_point)
 
-The extra attributes can be turned on or off later in the helper's options.
+Or go to **Settings > Devices & services > Helpers > Create helper > Dew point**.
+
+Pick a device that has a temperature and a humidity sensor. If it has more than one of either, you are asked which ones to use. Each device can have one dew point sensor.
+
+Click the button again for every further device. The extra attributes can be turned on or off later in the helper's options:
+
+[![Show your helpers](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/?search=dew%20point)
 
 ## Development
 
