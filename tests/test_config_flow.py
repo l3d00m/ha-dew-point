@@ -47,7 +47,7 @@ async def test_choose_entities(hass: HomeAssistant, source_device):
         suggested_object_id="living_room_temperature_2",
         device_id=source_device.id,
         original_device_class="temperature",
-        config_entry=hass.config_entries.async_get_entry(next(iter(source_device.config_entries))),
+        config_entry=hass.config_entries.async_get_entry(source_device.config_entry_id),
     )
     result = await _start(hass, source_device.id)
     assert result["step_id"] == "entities"

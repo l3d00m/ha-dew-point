@@ -30,7 +30,7 @@ def _own_sensors(
         entry.entity_id
         for entry in er.async_entries_for_device(er.async_get(hass), device.id)
         if entry.domain == "sensor"
-        and entry.config_entry_id in device.config_entries
+        and entry.config_entry_id == device.config_entry_id
         and (entry.device_class or entry.original_device_class) == device_class
     )
 
