@@ -17,13 +17,9 @@ The calculation uses the Magnus formula (valid from -45 °C to 60 °C). All valu
 
 ## Installation
 
-Home Assistant 2026.11 or newer:
+Requires Home Assistant 2026.11 or newer.
 
 [![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=l3d00m&repository=ha-dew-point&category=integration)
-
-Older versions with HACS:
-
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=l3d00m&repository=ha-dew-point&category=integration)
 
 Click **Download**, then restart Home Assistant.
 
