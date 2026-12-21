@@ -22,12 +22,9 @@ from .const import (
 from .discovery import device_name, devices_with_both, find_candidates
 
 
-def _entity_select(entries: list[RegistryEntry]) -> selector.SelectSelector:
-    return selector.SelectSelector(
-        selector.SelectSelectorConfig(
-            options=[entry.entity_id for entry in entries],
-            mode=selector.SelectSelectorMode.DROPDOWN,
-        )
+def _entity_select(entries: list[RegistryEntry]) -> selector.EntitySelector:
+    return selector.EntitySelector(
+        selector.EntitySelectorConfig(include_entities=[entry.entity_id for entry in entries])
     )
 
 
@@ -66,7 +63,8 @@ class DewPointConfigFlow(ConfigFlow, domain=DOMAIN):
             self._extra_attributes = user_input[CONF_EXTRA_ATTRIBUTES]
             await self.async_set_unique_id(self._device_id)
             self._abort_if_unique_id_configured()
-            self._temperature, self._humidity = find_candidates(self.hass, self._device_id)
+            device = dr.async_get(self.hass).async_get(self._device_id)
+            self._temperature, self._humidity = find_candidates(self.hass, device)
             if len(self._temperature) == 1 and len(self._humidity) == 1:
                 return self._create_entry(self._temperature[0], self._humidity[0])
             return await self.async_step_entities()
