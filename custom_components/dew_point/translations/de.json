@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Taupunkt",
+        "description": "Wähle ein Gerät, das Temperatur und Luftfeuchtigkeit meldet. Der Taupunkt-Sensor wird zu diesem Gerät hinzugefügt.",
+        "data": {
+          "device_id": "Gerät",
+          "extra_attributes": "Zusätzliche Attribute hinzufügen"
+        },
+        "data_description": {
+          "extra_attributes": "Fügt absolute Luftfeuchtigkeit, Taupunktabstand und Frostpunkt als Attribute des Sensors hinzu."
+        }
+      },
+      "entities": {
+        "title": "Sensoren wählen",
+        "description": "Dieses Gerät hat mehrere passende Sensoren. Wähle die Sensoren, die verwendet werden sollen.",
+        "data": {
+          "temperature_entity": "Temperatursensor",
+          "humidity_entity": "Feuchtigkeitssensor"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät hat bereits einen Taupunkt-Sensor.",
+      "no_devices": "Es wurde kein noch nicht eingerichtetes Gerät mit Temperatur- und Feuchtigkeitssensor gefunden."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dew_point": {
+        "name": "Taupunkt",
+        "state_attributes": {
+          "temperature_entity": {
+            "name": "Temperatursensor"
+          },
+          "humidity_entity": {
+            "name": "Feuchtigkeitssensor"
+          },
+          "dew_point_depression": {
+            "name": "Taupunktabstand"
+          },
+          "absolute_humidity": {
+            "name": "Absolute Luftfeuchtigkeit"
+          },
+          "frost_point": {
+            "name": "Frostpunkt"
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "extra_attributes": "Zusätzliche Attribute hinzufügen"
+        },
+        "data_description": {
+          "extra_attributes": "Fügt absolute Luftfeuchtigkeit, Taupunktabstand und Frostpunkt als Attribute des Sensors hinzu."
+        }
+      }
+    }
+  }
+}

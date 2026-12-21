@@ -1,0 +1,13 @@
+{
+  "domain": "dew_point",
+  "name": "Dew point",
+  "codeowners": ["@l3d00m"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/l3d00m/ha-dew-point",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/l3d00m/ha-dew-point/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

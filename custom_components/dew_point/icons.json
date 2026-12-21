@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "dew_point": {
+        "default": "mdi:thermometer-water"
+      }
+    }
+  }
+}
