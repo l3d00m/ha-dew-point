@@ -22,7 +22,7 @@ from homeassistant.util.unit_conversion import TemperatureConverter
 
 from . import DewPointConfigEntry
 from .calculation import absolute_humidity, dew_point, frost_point
-from .const import CONF_EXTRA_ATTRIBUTES, CONF_HUMIDITY_ENTITY, CONF_TEMPERATURE_ENTITY
+from .const import CONF_HUMIDITY_ENTITY, CONF_TEMPERATURE_ENTITY
 
 
 def _number(state: State | None) -> float | None:
@@ -49,10 +49,9 @@ async def async_setup_entry(
     entry: DewPointConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    data = entry.runtime_data
-    async_add_entities(
-        [DewPointSensor(hass, entry, data.temperature_entity_id, data.humidity_entity_id)]
-    )
+    sensor = DewPointSensor(entry)
+    sensor.device_entry = async_entity_id_to_device(hass, sensor.temperature_entity_id)
+    async_add_entities([sensor])
 
 
 class DewPointSensor(SensorEntity):
@@ -64,23 +63,16 @@ class DewPointSensor(SensorEntity):
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_suggested_display_precision = 1
 
-    def __init__(
-        self,
-        hass: HomeAssistant,
-        entry: DewPointConfigEntry,
-        temperature_entity_id: str,
-        humidity_entity_id: str,
-    ) -> None:
-        self._entry = entry
-        self._temperature_entity_id = temperature_entity_id
-        self._humidity_entity_id = humidity_entity_id
+    def __init__(self, entry: DewPointConfigEntry) -> None:
+        self._entry_id = entry.entry_id
+        self.temperature_entity_id = entry.runtime_data.temperature_entity_id
+        self.humidity_entity_id = entry.runtime_data.humidity_entity_id
         self._temperature: float | None = None
         self._humidity: float | None = None
         self._attr_unique_id = entry.entry_id
-        self.device_entry = async_entity_id_to_device(hass, temperature_entity_id)
 
     async def async_added_to_hass(self) -> None:
-        entity_ids = [self._temperature_entity_id, self._humidity_entity_id]
+        entity_ids = [self.temperature_entity_id, self.humidity_entity_id]
         self.async_on_remove(
             async_track_state_change_event(self.hass, entity_ids, self._handle_state_change)
         )
@@ -99,11 +91,11 @@ class DewPointSensor(SensorEntity):
     @callback
     def _handle_registry_update(self, event: Event[Any]) -> None:
         if "old_entity_id" in event.data or "device_id" in event.data.get("changes", {}):
-            self.hass.config_entries.async_schedule_reload(self._entry.entry_id)
+            self.hass.config_entries.async_schedule_reload(self._entry_id)
 
     def _recompute(self) -> None:
-        self._temperature = _temperature_c(self.hass.states.get(self._temperature_entity_id))
-        self._humidity = _number(self.hass.states.get(self._humidity_entity_id))
+        self._temperature = _temperature_c(self.hass.states.get(self.temperature_entity_id))
+        self._humidity = _number(self.hass.states.get(self.humidity_entity_id))
         value = None
         if self._temperature is not None and self._humidity is not None:
             value = dew_point(self._temperature, self._humidity)
@@ -111,12 +103,10 @@ class DewPointSensor(SensorEntity):
         self._attr_available = value is not None
 
     @property
-    def extra_state_attributes(self) -> dict[str, Any] | None:
-        if not self._entry.options.get(CONF_EXTRA_ATTRIBUTES, True):
-            return None
+    def extra_state_attributes(self) -> dict[str, Any]:
         attributes: dict[str, Any] = {
-            CONF_TEMPERATURE_ENTITY: self._temperature_entity_id,
-            CONF_HUMIDITY_ENTITY: self._humidity_entity_id,
+            CONF_TEMPERATURE_ENTITY: self.temperature_entity_id,
+            CONF_HUMIDITY_ENTITY: self.humidity_entity_id,
             "dew_point_depression": None,
             "absolute_humidity": None,
             "frost_point": None,

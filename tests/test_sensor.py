@@ -10,7 +10,7 @@ TEMP = "sensor.living_room_temperature"
 HUM = "sensor.living_room_humidity"
 
 
-async def _setup(hass: HomeAssistant, device, extra: bool = True) -> MockConfigEntry:
+async def _setup(hass: HomeAssistant, device) -> MockConfigEntry:
     registry = er.async_get(hass)
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -20,7 +20,6 @@ async def _setup(hass: HomeAssistant, device, extra: bool = True) -> MockConfigE
             "temperature_entity": registry.async_get(TEMP).id,
             "humidity_entity": registry.async_get(HUM).id,
         },
-        options={"extra_attributes": extra},
     )
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
@@ -49,25 +48,6 @@ async def test_sensor_updates(hass: HomeAssistant, source_device):
     hass.states.async_set(HUM, STATE_UNAVAILABLE)
     await hass.async_block_till_done()
     assert hass.states.get(entity_id).state == STATE_UNAVAILABLE
-
-
-async def test_no_extra_attributes(hass: HomeAssistant, source_device):
-    hass.states.async_set(TEMP, "20", {"unit_of_measurement": "°C"})
-    hass.states.async_set(HUM, "50", {"unit_of_measurement": "%"})
-    await _setup(hass, source_device, extra=False)
-    assert "frost_point" not in hass.states.get(_dew_entity(hass)).attributes
-
-
-async def test_options_reload(hass: HomeAssistant, source_device):
-    hass.states.async_set(TEMP, "20", {"unit_of_measurement": "°C"})
-    hass.states.async_set(HUM, "50", {"unit_of_measurement": "%"})
-    entry = await _setup(hass, source_device)
-    result = await hass.config_entries.options.async_init(entry.entry_id)
-    await hass.config_entries.options.async_configure(
-        result["flow_id"], {"extra_attributes": False}
-    )
-    await hass.async_block_till_done()
-    assert "frost_point" not in hass.states.get(_dew_entity(hass)).attributes
 
 
 async def test_source_renamed(hass: HomeAssistant, source_device):

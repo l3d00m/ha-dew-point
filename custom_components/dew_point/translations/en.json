@@ -3,13 +3,9 @@
     "step": {
       "user": {
         "title": "Dew point",
-        "description": "Choose a device that reports temperature and humidity. The dew point sensor is added to that device.",
+        "description": "Choose a device with a temperature and a humidity sensor. The dew point sensor is added to that device.",
         "data": {
-          "device_id": "Device",
-          "extra_attributes": "Add extra attributes"
-        },
-        "data_description": {
-          "extra_attributes": "Adds absolute humidity, dew point depression and frost point as attributes of the sensor."
+          "device_id": "Device"
         }
       },
       "entities": {
@@ -21,9 +17,12 @@
         }
       }
     },
-    "abort": {
+    "error": {
       "already_configured": "This device already has a dew point sensor.",
-      "no_devices": "No unconfigured device with both a temperature sensor and a humidity sensor was found."
+      "missing_sensors": "This device has no own temperature and humidity sensor."
+    },
+    "abort": {
+      "already_in_progress": "Setup for this device is already in progress."
     }
   },
   "entity": {
@@ -46,18 +45,6 @@
           "frost_point": {
             "name": "Frost point"
           }
-        }
-      }
-    }
-  },
-  "options": {
-    "step": {
-      "init": {
-        "data": {
-          "extra_attributes": "Add extra attributes"
-        },
-        "data_description": {
-          "extra_attributes": "Adds absolute humidity, dew point depression and frost point as attributes of the sensor."
         }
       }
     }

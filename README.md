@@ -5,7 +5,7 @@
 
 Adds a dew point sensor to any device that has both a temperature sensor and a humidity sensor. The new sensor appears on the same device and updates whenever one of the source sensors changes.
 
-Optional extra attributes:
+Attributes:
 
 | Attribute | Unit | Meaning |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Optional extra attributes:
 | `absolute_humidity` | g/m³ | Water vapor per cubic meter of air |
 | `frost_point` | °C | Frost point, only when the air temperature is at or below 0 °C |
 
-The calculation uses the Magnus formula (valid from -45 °C to 60 °C). All extra attribute values are in °C.
+The calculation uses the Magnus formula (valid from -45 °C to 60 °C). All values are in °C.
 
 ## Installation
 
@@ -40,11 +40,7 @@ Copy `custom_components/dew_point` into your `config/custom_components` folder a
 
 Or go to **Settings > Devices & services > Helpers > Create helper > Dew point**.
 
-Pick a device that has a temperature and a humidity sensor. If it has more than one of either, you are asked which ones to use. Each device can have one dew point sensor.
-
-Click the button again for every further device. The extra attributes can be turned on or off later in the helper's options:
-
-[![Show your helpers](https://my.home-assistant.io/badges/helpers.svg)](https://my.home-assistant.io/redirect/helpers/?search=dew%20point)
+Pick a device that has a temperature and a humidity sensor. If it has more than one of either, you are asked which ones to use. Each device can have one dew point sensor, so click the button again for every further device.
 
 ## Development
 
